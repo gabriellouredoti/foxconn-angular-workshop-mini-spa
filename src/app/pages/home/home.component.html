@@ -1,0 +1,10 @@
+<h1>SPA Angular 21</h1>
+
+<input [(ngModel)]="newUser" placeholder="Nome" />
+<button (click)="handleNewUser()">Adicionar</button>
+
+<app-user-card
+  *ngFor="let user of userService.users()"
+  [name]="user"
+  (handleRemove)="handleRemoveUser(user)"
+/>
